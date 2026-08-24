@@ -1,0 +1,20 @@
+[project]
+name = "backendlivros"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "Logan",email = "loganpedace@gmail.com"}
+]
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "fastapi[standard] (>=0.141.1,<0.142.0)",
+    "uvicorn[standard] (>=0.52.4,<0.53.0)"
+]
+
+[tool.poetry]
+packages = [{include = "backendlivros", from = "src"}]
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
