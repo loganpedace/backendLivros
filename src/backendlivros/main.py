@@ -25,9 +25,7 @@ def post_livros(id_livro: int, livro: Livro):
     if id_livro in meu_livro:
         raise HTTPException(status_code=400, detail="Livro já cadastrado.")
     else:
-        meu_livro[id_livro] = {
-            livro.model_dump()
-        }
+        meu_livro[id_livro] = livro.model_dump()
         return {"message": "Livro adicionado com sucesso!"}
 
 @app.put("/atualizar_livro/{id_livro}")
@@ -36,8 +34,7 @@ def put_livros(id_livro: int, livro: Livro):
     if not my_book:
         raise HTTPException(status_code=404, detail="Livro não encontrado.")
     else:
-        my_book[id_livro] = livro.model_dump()
-
+        meu_livro[id_livro] = livro.model_dump()
         return {"message": "Livro atualizado com sucesso!"}
 
 @app.delete("/remover_livro/{id_livro}")
